@@ -7,3 +7,4 @@ venv/
 .venv/
 instance/
 .DS_Store
+static/posters/*.jpg
