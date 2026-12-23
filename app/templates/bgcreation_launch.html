@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="launch-header">
+    <p class="eyebrow">{{ saree["brand_name"] }} · {{ saree["sku"] }}</p>
+    <h1>{{ saree["title"] }}</h1>
+    <p class="lead">{{ saree["lead_note"] }}</p>
+    <p class="price">Best price: ₹{{ "{:,.0f}".format(saree["price_inr"]) }}</p>
+    <ul class="specs">
+      <li>Fabric: {{ saree["fabric"] }} ({{ saree["weave_type"] }})</li>
+      <li>{% if saree["has_matching_tassels"] %}Matching tassels included{% endif %}</li>
+      <li>{% if saree["has_running_blouse"] %}Running blouse piece included{% endif %}</li>
+      <li>{% if saree["silk_mark_certified"] %}Silk Mark certified{% endif %}</li>
+    </ul>
+  </section>
+
+  <section class="carousel">
+    {% for poster in posters %}
+      <figure class="poster-card ratio-{{ poster['aspect_ratio']|replace(':', '-') }}">
+        <img src="{{ url_for('static', filename=poster['file_path'].removeprefix('static/')) }}" alt="{{ poster['caption_overlay'] or saree['title'] }}">
+        <figcaption>{{ poster["carousel_order"] }}. {{ poster["caption_overlay"] }} ({{ poster["aspect_ratio"] }})</figcaption>
+      </figure>
+    {% endfor %}
+  </section>
+
+  <section class="variants">
+    <h2>Color Swatches & Availability</h2>
+    <div class="swatch-list">
+      {% for v in variants %}
+        <div class="swatch-card">
+          <span class="swatch-dot" style="background: {{ v['swatch_hex'] or '#C89D54' }};"></span>
+          <strong>{{ v["color_name"] }}</strong>
+          <span>{{ v["status"] }} ({{ v["stock_qty"] }} in stock)</span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="dm-order">
+    <h2>DM / Story Order Request</h2>
+    <form method="post" action="{{ url_for('bgcreation.log_dm_order') }}" class="form-stack">
+      <input type="hidden" name="saree_id" value="{{ saree['id'] }}">
+      <label>Buyer Handle or Phone <input type="text" name="buyer_handle" required placeholder="@handle or city"></label>
+      <label>Channel
+        <select name="channel">
+          <option value="DM">DM</option>
+          <option value="Story Reply">Story Reply</option>
+          <option value="Comment">Comment</option>
+        </select>
+      </label>
+      <label>Color Variant
+        <select name="variant_id">
+          {% for v in variants %}
+            <option value="{{ v['id'] }}">{{ v["color_name"] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Quantity <input type="number" name="quantity" min="1" value="1" required></label>
+      <label>Delivery Notes (City / Pincode) <textarea name="notes" rows="3"></textarea></label>
+      <button type="submit">Log Order Request</button>
+    </form>
+  </section>
+{% endblock %}
