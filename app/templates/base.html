@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BG Garments</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="{{ url_for('main.index') }}" class="brand">BG Garments</a>
+    <nav>
+      <a href="{{ url_for('main.index') }}">Catalog</a>
+      <a href="{{ url_for('bgcreation.launch_page', sku='BGC-GHICHA-01') }}">Bgcreation</a>
+      <a href="{{ url_for('main.inquiry') }}">Inquiry</a>
+      <a href="{{ url_for('admin.dashboard') }}">Admin</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
