@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Inquiry — BG Garments{% endblock %}
+{% block content %}
+  <h1>Order &amp; Bulk Inquiry</h1>
+  <form method="post" action="{{ url_for('main.inquiry') }}" class="form-grid">
+    <label>Name
+      <input type="text" name="customer_name" required>
+    </label>
+    <label>Phone or Email
+      <input type="text" name="phone_or_email" required>
+    </label>
+    <label>Product
+      <select name="product_id">
+        <option value="">General / Custom Inquiry</option>
+        {% for p in products %}
+          <option value="{{ p['id'] }}">{{ p['name'] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Quantity
+      <input type="number" name="quantity" min="1" value="1">
+    </label>
+    <label>Notes
+      <textarea name="notes" rows="4"></textarea>
+    </label>
+    <button type="submit">Submit Inquiry</button>
+  </form>
+{% endblock %}
