@@ -1,14 +1,1 @@
-INSERT OR IGNORE INTO sarees (
-    sku, brand_name, title, fabric, weave_type,
-    silk_mark_certified, has_matching_tassels, has_running_blouse,
-    price_inr, lead_note
-) VALUES (
-    'BGC-GHICHA-01',
-    'Bgcreation',
-    'Pure Tussar Ghicha Plain Silk Saree',
-    'Pure Tussar Ghicha',
-    'Handwoven 100%% silk',
-    1, 1, 1,
-    4000.00,
-    'Bgcreation is back in action under the leadership of Banani Gupta - new-colour release.'
-);
+INSERT OR IGNORE INTO sarees (sku, brand_name, title, fabric, weave_type, silk_mark_certified, has_matching_tassels, has_running_blouse, price_inr, lead_note) VALUES ('BGC-GHICHA-01', 'Bgcreation', 'Pure Tussar Ghicha Plain Silk Saree', 'Pure Tussar Ghicha', 'Handwoven 100% silk', 1, 1, 1, 4000.00, 'Bgcreation is back in action under the leadership of Banani Gupta — new-colour release.'); INSERT INTO saree_variants (saree_id, color_name, swatch_hex, stock_qty, status) SELECT id, 'New Colour (Launch)', '#C89D54', 12, 'available' FROM sarees WHERE sku = 'BGC-GHICHA-01' AND NOT EXISTS (SELECT 1 FROM saree_variants WHERE saree_id = sarees.id); INSERT INTO poster_assets (saree_id, asset_role, aspect_ratio, file_path, carousel_order, caption_overlay) SELECT s.id, v.asset_role, v.aspect_ratio, v.file_path, v.carousel_order, v.caption_overlay FROM sarees s JOIN (SELECT 'hero_3_4' AS asset_role, '3:4' AS aspect_ratio, 'posters/ghicha_hero_3x4.jpg' AS file_path, 1 AS carousel_order, 'Draped hero showcase' AS caption_overlay UNION ALL SELECT 'detail_3_4', '3:4', 'posters/ghicha_detail_3x4.jpg', 2, 'Handwoven 100% silk, matching tassels, running blouse, Silk Mark tag — ₹4,000' UNION ALL SELECT 'catalog_1_1', '1:1', 'posters/ghicha_tile_1x1.jpg', 3, 'Pinned catalog crop') v WHERE s.sku = 'BGC-GHICHA-01' AND NOT EXISTS (SELECT 1 FROM poster_assets WHERE saree_id = s.id AND asset_role = v.asset_role);

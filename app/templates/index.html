@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Catalog — BG Garments{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>BG Garments Catalog</h1>
+    <p>Handwoven silks and featured releases.</p>
+    <a href="{{ url_for('bgcreation.launch_page', sku='BGC-GHICHA-01') }}">View Bgcreation Launch: BGC-GHICHA-01</a>
+  </section>
+
+  <form method="get" action="{{ url_for('main.index') }}" class="filters">
+    <input type="text" name="q" value="{{ search }}" placeholder="Search sarees or fabric">
+    <select name="category">
+      <option value="">All categories</option>
+      {% for cat in categories %}
+        <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+  </form>
+
+  <section class="grid">
+    {% for p in products %}
+      <article class="card">
+        <h2>{{ p['name'] }}</h2>
+        <p>{{ p['category'] }}</p>
+        <p>{{ p['description'] }}</p>
+      </article>
+    {% else %}
+      <p>No products matched your filter.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

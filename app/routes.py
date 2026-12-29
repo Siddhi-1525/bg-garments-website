@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from .db import get_db
 
 main_bp = Blueprint("main", __name__)
@@ -44,11 +44,20 @@ def inquiry():
     products = conn.execute("SELECT id, name FROM products ORDER BY name").fetchall()
 
     if request.method == "POST":
-        customer_name = request.form["customer_name"].strip()
-        contact = request.form["phone_or_email"].strip()
+        customer_name = request.form.get("customer_name", "").strip()
+        contact = request.form.get("phone_or_email", "").strip()
         product_id = request.form.get("product_id") or None
-        quantity = max(1, int(request.form.get("quantity", 1)))
+        raw_qty = request.form.get("quantity", "1").strip()
         notes = request.form.get("notes", "").strip()
+
+        try:
+            quantity = max(1, int(raw_qty))
+        except ValueError:
+            quantity = 1
+
+        if not customer_name or not contact:
+            flash("Please enter both your name and phone/email.", "error")
+            return render_template("inquiry.html", products=products)
 
         conn.execute(
             """
@@ -58,6 +67,7 @@ def inquiry():
             (customer_name, contact, product_id, quantity, notes),
         )
         conn.commit()
+        flash("Inquiry submitted.", "success")
         return redirect(url_for("main.index"))
 
     return render_template("inquiry.html", products=products)
